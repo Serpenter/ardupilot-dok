@@ -1323,6 +1323,21 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     AP_GROUPINFO("RNGFND_LND_DIST", 41, ParametersG2, rangefinder_land_engage_dist_m, 0),
 #endif
 
+    // @Param: TKOFF_UNSAFE
+    // @DisplayName: Takeoff without GPS enable
+    // @Description: Allows to use takeoff mode without GPS
+    // @Values: 0:Disable, 1:Enable
+    // @User: Standard
+    AP_GROUPINFO("TKOFF_UNSAFE", 42, ParametersG2, tkoff_unsafe_enable, TKOFF_UNSAFE),
+
+    // @Param: THROTTLE_MIN_ALT
+    // @DisplayName: Minimum altitude to allow throttle in automatic throttle modes
+    // @Description: Allow throttle in automatic throttle modes on lower altitudes than default 10m ATO. Useful in mountain conditions
+    // @Range -1000 1000
+    // @Increment: 1
+    // @User: Standard
+    AP_GROUPINFO("THROTTLE_MIN_ALT", 43, ParametersG2, throttle_min_alt, THROTTLE_MIN_ALT),
+
     AP_GROUPEND
 };
 
