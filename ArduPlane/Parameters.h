@@ -372,6 +372,8 @@ public:
         k_param__gcs,
         k_param_custom_control,
 
+        k_param_tkoff_unsafe_enable,
+        k_param_throttle_min_alt,
     };
 
     AP_Int16 format_version;
@@ -594,6 +596,9 @@ public:
 #if AP_PLANE_SYSTEMID_ENABLED
     AP_SystemID systemid;
 #endif
+
+    AP_Int8         tkoff_unsafe_enable;
+    AP_Float        throttle_min_alt;
 };
 
 extern const AP_Param::Info var_info[];

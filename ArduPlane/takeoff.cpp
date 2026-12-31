@@ -55,9 +55,9 @@ bool Plane::auto_takeoff_check(void)
        takeoff_state.waiting_for_rudder_neutral = false;
     }  
 
-    // Check for bad GPS
-    if (gps.status() < AP_GPS_FixType::FIX_3D) {
-        // no auto takeoff without GPS lock
+    // Check for bad GPS only for safe takeoff. For unsafe - skip it
+    if ((gps.status() < AP_GPS::GPS_OK_FIX_3D) && (g2.tkoff_unsafe_enable == 0)) {
+        // no auto takeoff without GPS lock in safe mode
         return false;
     }
 

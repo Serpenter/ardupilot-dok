@@ -104,8 +104,11 @@ bool Plane::suppress_throttle(void)
         return false;
     }
 
-    bool gps_movement = (gps.status() >= AP_GPS_FixType::FIX_2D && gps.ground_speed() >= 5);
-    
+    // For unsafe takeoff we consider vehicle as moving vehicle
+    bool gps_movement = 
+        (gps.status() >= AP_GPS::GPS_OK_FIX_2D && gps.ground_speed() >= 5) 
+        || (g2.tkoff_unsafe_enable == 1);
+
     if ((control_mode == &mode_auto &&
          auto_state.takeoff_complete == false) ||
         control_mode == &mode_takeoff) {
